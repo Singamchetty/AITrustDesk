@@ -1,0 +1,10 @@
+{
+  "doc_id": "it_device_policy",
+  "title": "Company Device Policy",
+  "department": "IT",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "all"
+  ],
+  "last_updated": "2026-05-28"
+}

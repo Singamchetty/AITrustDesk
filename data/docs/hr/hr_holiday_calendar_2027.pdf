@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 833 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+50 790 Td
+(2027 Company Holiday Calendar) Tj T*
+(1 Overview) Tj T*
+(Helix Dynamics observes 11 company holidays in 2027.) Tj T*
+(Offices are closed on these days and no production deploys are allowed.) Tj T*
+(2 Holiday dates) Tj T*
+(- New Year's Day: Friday 1 January) Tj T*
+(- Martin Luther King Jr. Day: Monday 18 January) Tj T*
+(- Presidents' Day: Monday 15 February) Tj T*
+(- Memorial Day: Monday 31 May) Tj T*
+(- Juneteenth: Friday 18 June) Tj T*
+(- Independence Day: Monday 5 July \(observed\)) Tj T*
+(- Labor Day: Monday 6 September) Tj T*
+(- Thanksgiving: Thursday 25 and Friday 26 November) Tj T*
+(- Christmas Eve: Friday 24 December) Tj T*
+(- New Year's Eve: Friday 31 December) Tj T*
+(3 Floating holiday) Tj T*
+(Each employee also receives one floating holiday to use on a day of their choice.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001125 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1222
+%%EOF

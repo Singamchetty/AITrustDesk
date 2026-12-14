@@ -1,0 +1,10 @@
+{
+  "doc_id": "hr_holiday_calendar_2027",
+  "title": "2027 Company Holiday Calendar",
+  "department": "HR",
+  "sensitivity": "public",
+  "allowed_roles": [
+    "all"
+  ],
+  "last_updated": "2026-11-15"
+}

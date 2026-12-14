@@ -1,0 +1,5 @@
+# Pinned. BM25, fusion, chunking and metrics use only the standard library.
+cohere==5.15.0
+chromadb==1.0.12
+python-docx==1.1.2
+pypdf==5.4.0

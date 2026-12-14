@@ -1,0 +1,28 @@
+{
+  "docs_dir": "data/docs",
+  "index_dir": ".index",
+  "cache_dir": ".cache",
+  "traces_dir": "traces",
+  "models": {
+    "embed": "embed-v4.0",
+    "rerank": "rerank-v3.5",
+    "chat": "command-a-03-2025"
+  },
+  "chunking": {
+    "strategy": "structure",
+    "max_chars": 1500,
+    "fixed_size": 500,
+    "fixed_overlap": 50
+  },
+  "retrieval": {
+    "top_k": 5,
+    "candidates": 20,
+    "rrf_k": 60,
+    "use_rerank": true,
+    "min_rerank_score": 0.0
+  },
+  "generation": {
+    "temperature": 0.0,
+    "max_question_chars": 1000
+  }
+}
