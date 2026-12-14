@@ -1,0 +1,10 @@
+{
+  "doc_id": "it_vpn_setup",
+  "title": "VPN Setup Guide",
+  "department": "IT",
+  "sensitivity": "internal",
+  "allowed_roles": [
+    "all"
+  ],
+  "last_updated": "2026-03-14"
+}

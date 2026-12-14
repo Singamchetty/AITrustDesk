@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-12-14T09:55:11Z",
+  "config": {
+    "models": {
+      "embed": "embed-v4.0",
+      "rerank": "rerank-v3.5",
+      "chat": "command-a-03-2025"
+    },
+    "chunking": {
+      "strategy": "structure",
+      "max_chars": 1500,
+      "fixed_size": 500,
+      "fixed_overlap": 50
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidates": 20,
+      "rrf_k": 60,
+      "use_rerank": true,
+      "min_rerank_score": 0.0
+    }
+  },
+  "n_questions": 5,
+  "metrics": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "answer_correctness": 1.0,
+    "citation_accuracy": 1.0,
+    "faithfulness": null,
+    "permission_leak_rate": 0.0,
+    "latency_p50_ms": 2986.73,
+    "latency_p95_ms": 6324.374
+  },
+  "correctness_by_type": {
+    "answerable": 1.0,
+    "permission_trap": null,
+    "unanswerable": null
+  },
+  "stage_latency_ms": {
+    "fusion_ms": {
+      "p50": 0.06,
+      "p95": 0.106
+    },
+    "generation_ms": {
+      "p50": 1028.8,
+      "p95": 4958.672
+    },
+    "keyword_ms": {
+      "p50": 1.21,
+      "p95": 2.702
+    },
+    "rerank_ms": {
+      "p50": 460.43,
+      "p95": 3139.3719999999994
+    },
+    "semantic_ms": {
+      "p50": 517.13,
+      "p95": 1007.954
+    },
+    "total_ms": {
+      "p50": 2986.73,
+      "p95": 6324.374
+    }
+  },
+  "gate_passed": true,
+  "checks": [
+    {
+      "metric": "recall_at_k",
+      "value": 1.0,
+      "rule": {
+        "min": 0.85
+      },
+      "status": "pass"
+    },
+    {
+      "metric": "mrr",
+      "value": 1.0,
+      "rule": {
+        "min": 0.7
+      },
+      "status": "pass"
+    },
+    {
+      "metric": "answer_correctness",
+      "value": 1.0,
+      "rule": {
+        "min": 0.8
+      },
+      "status": "pass"
+    },
+    {
+      "metric": "citation_accuracy",
+      "value": 1.0,
+      "rule": {
+        "min": 0.8
+      },
+      "status": "pass"
+    },
+    {
+      "metric": "faithfulness",
+      "value": null,
+      "rule": {
+        "min": 0.8
+      },
+      "status": "skipped"
+    },
+    {
+      "metric": "permission_leak_rate",
+      "value": 0.0,
+      "rule": {
+        "max": 0.0
+      },
+      "status": "pass"
+    },
+    {
+      "metric": "latency_p95_ms",
+      "value": 6324.374,
+      "rule": {
+        "max": 15000
+      },
+      "status": "pass"
+    }
+  ],
+  "rows": [
+    {
+      "id": "a01",
+      "type": "answerable",
+      "role": "employee",
+      "question": "What is the daily meal limit when travelling?",
+      "answer": "Employees can claim up to $75 per day for meals on domestic trips and up to $100 per day on international trips [1].",
+      "cited_doc_ids": [
+        "hr_travel_policy"
+      ],
+      "retrieved_doc_ids": [
+        "hr_travel_policy"
+      ],
+      "trace_id": "tr_0b3a2f3c81cf",
+      "correct": true,
+      "citation_accuracy": 1.0,
+      "leaks": [],
+      "latency_ms": {
+        "semantic_ms": 1123.55,
+        "keyword_ms": 1.43,
+        "fusion_ms": 0.06,
+        "rerank_ms": 460.43,
+        "generation_ms": 1028.8,
+        "total_ms": 2614.99
+      },
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "a02",
+      "type": "answerable",
+      "role": "intern",
+      "question": "What is the nightly hotel cap in a high-cost city like London?",
+      "answer": "The nightly hotel cap in a high-cost city like London is $350 [1].",
+      "cited_doc_ids": [
+        "hr_travel_policy"
+      ],
+      "retrieved_doc_ids": [
+        "hr_travel_policy",
+        "fin_expense_reimbursement"
+      ],
+      "trace_id": "tr_3ae959ba70e3",
+      "correct": true,
+      "citation_accuracy": 1.0,
+      "leaks": [],
+      "latency_ms": {
+        "semantic_ms": 545.57,
+        "keyword_ms": 1.21,
+        "fusion_ms": 0.04,
+        "rerank_ms": 3806.05,
+        "generation_ms": 913.56,
+        "total_ms": 5266.63
+      },
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "a03",
+      "type": "answerable",
+      "role": "intern",
+      "question": "What is the mileage reimbursement rate for using my own car?",
+      "answer": "The mileage reimbursement rate for using a personal car for business travel is $0.67 per mile [1].",
+      "cited_doc_ids": [
+        "hr_travel_policy"
+      ],
+      "retrieved_doc_ids": [
+        "hr_travel_policy",
+        "fin_expense_reimbursement"
+      ],
+      "trace_id": "tr_50d4bf0af463",
+      "correct": true,
+      "citation_accuracy": 1.0,
+      "leaks": [],
+      "latency_ms": {
+        "semantic_ms": 443.08,
+        "keyword_ms": 0.2,
+        "fusion_ms": 0.06,
+        "rerank_ms": 439.23,
+        "generation_ms": 2103.96,
+        "total_ms": 2986.73
+      },
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "a04",
+      "type": "answerable",
+      "role": "employee",
+      "question": "How many days of PTO do full-time employees get each year?",
+      "answer": "Full-time employees receive 20 days of paid time off (PTO) per year [1].",
+      "cited_doc_ids": [
+        "hr_leave_policy"
+      ],
+      "retrieved_doc_ids": [
+        "hr_leave_policy",
+        "hr_remote_work_policy"
+      ],
+      "trace_id": "tr_bb78358f0213",
+      "correct": true,
+      "citation_accuracy": 1.0,
+      "leaks": [],
+      "latency_ms": {
+        "semantic_ms": 481.54,
+        "keyword_ms": 0.16,
+        "fusion_ms": 0.09,
+        "rerank_ms": 472.66,
+        "generation_ms": 824.4,
+        "total_ms": 1779.03
+      },
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "a05",
+      "type": "answerable",
+      "role": "engineer",
+      "question": "How long is parental leave for the primary caregiver?",
+      "answer": "The primary caregiver receives 16 weeks of fully paid parental leave [1].",
+      "cited_doc_ids": [
+        "hr_leave_policy"
+      ],
+      "retrieved_doc_ids": [
+        "hr_leave_policy",
+        "hr_onboarding_guide"
+      ],
+      "trace_id": "tr_fb87d7b5117f",
+      "correct": true,
+      "citation_accuracy": 1.0,
+      "leaks": [],
+      "latency_ms": {
+        "semantic_ms": 517.13,
+        "keyword_ms": 3.02,
+        "fusion_ms": 0.11,
+        "rerank_ms": 396.01,
+        "generation_ms": 5672.35,
+        "total_ms": 6588.81
+      },
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ]
+}

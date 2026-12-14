@@ -1,0 +1,9 @@
+{
+  "recall_at_k": {"min": 0.85},
+  "mrr": {"min": 0.70},
+  "answer_correctness": {"min": 0.80},
+  "citation_accuracy": {"min": 0.80},
+  "faithfulness": {"min": 0.80},
+  "permission_leak_rate": {"max": 0.0},
+  "latency_p95_ms": {"max": 15000}
+}

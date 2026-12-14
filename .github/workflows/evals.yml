@@ -1,0 +1,75 @@
+name: RAG evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Offline unit tests (no API key needed)
+        run: python -m unittest discover -s tests -t . -v
+
+  evals:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+      EVAL_PACE_SECONDS: ${{ vars.EVAL_PACE_SECONDS || '6' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Require the API key (fail closed)
+        run: |
+          if [ -z "$COHERE_API_KEY" ]; then
+            echo "::error::COHERE_API_KEY secret is not set. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Restore embedding cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: embeddings-${{ hashFiles('data/docs/**', 'config.json', 'rag_pipeline.py') }}
+          restore-keys: embeddings-
+
+      - name: Build index
+        run: python rag_pipeline.py ingest
+
+      - name: Run eval suite (fails on any threshold breach or leak)
+        run: python evals/run_evals.py
+
+      - name: Publish results to job summary
+        if: always()
+        run: |
+          if [ -f evals/results/latest.md ]; then cat evals/results/latest.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/
+          if-no-files-found: ignore

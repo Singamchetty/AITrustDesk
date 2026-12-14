@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated: rebuild with `python rag_pipeline.py ingest`
+.index/
+.index_*/
+.cache/
+traces/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
