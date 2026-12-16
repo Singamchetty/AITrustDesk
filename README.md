@@ -136,6 +136,27 @@ engine = QAEngine()
 engine.answer("How many PTO days do I get?", "intern")
 ```
 
+## Web UI (Streamlit)
+
+```bash
+streamlit run app.py          # opens http://localhost:8501
+```
+
+Paste your Cohere API key in the sidebar and click **Connect** (no key? get one at [dashboard.cohere.com/api-keys](https://dashboard.cohere.com/api-keys)). Then pick a role from the **Ask as** dropdown and type a question or click one of the suggestions above the input. Each answer shows its sources and a trace (the access filter, the retrieved chunks with their scores, and latency). If no index exists, the first valid key builds it.
+
+**This UI is a demo.** Visitors choose their own role, which is acceptable only because the dataset is fictional. With real documents, the role must come from an authenticated login on the server.
+
+The app uses only the key each visitor pastes. It never reads `COHERE_API_KEY` from `.env`, the environment or Streamlit secrets, so every visitor pays for their own questions. The key is checked with Cohere, kept only in that browser session's memory, and never saved or logged. Traces are not written to disk.
+
+### Deploy to Streamlit Community Cloud
+
+1. Push the repository to GitHub.
+2. At [share.streamlit.io](https://share.streamlit.io), choose **Create app**, select the repository and branch, and set the main file to `app.py`.
+3. Under **Advanced settings**, choose Python 3.12 or 3.13. No secrets are needed.
+4. Deploy. The first visitor to connect a key waits about a minute while the index is built.
+
+`streamlit` is pinned to 1.56.0: newer releases need a newer `starlette` than `chromadb==1.0.12` allows.
+
 ## Evals
 
 ```bash
@@ -174,6 +195,7 @@ To demo a regression caught by CI, open a pull request that sets `"use_rerank": 
 ```
 rag_pipeline.py        loading, access metadata, chunking, embeddings, ChromaDB, BM25, hybrid retrieval
 qa_engine.py           cited answers, refusals, tracing
+app.py                 Streamlit web UI (demo)
 config.json            models, chunking and retrieval settings
 data/docs/             the dataset
 evals/                 questions, thresholds, metrics, runner
