@@ -14,3 +14,6 @@ traces/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Streamlit secrets
+.streamlit/secrets.toml
