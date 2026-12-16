@@ -67,7 +67,7 @@ Run these in order from the repository root with the virtual environment active.
 
 | Step | Command | Expected result |
 | --- | --- | --- |
-| 1. Unit tests | `python -m unittest discover -s tests -t .` | `Ran 31 tests ... OK` |
+| 1. Unit tests | `python -m unittest discover -s tests -t .` | `Ran 35 tests ... OK` |
 | 2. Dataset and access rules | `python rag_pipeline.py stats` | `34 documents`, a count per role (intern 17 ... exec 31), and a warning that `misc_reorg_memo_draft` is readable by no role |
 | 3. Build the index | `python rag_pipeline.py ingest` | `Indexed 34 documents as 102 chunks (structure chunking)` |
 | 4. Grounded answer | `python qa_engine.py "What is the daily meal limit when travelling?" --role employee` | An answer with `$75` and `$100`, a `[1]` citation to `hr_travel_policy`, and `"grounded": true` |
@@ -176,7 +176,9 @@ python evals/run_evals.py --limit 5 --skip-faithfulness   # quick local smoke ru
 | Permission leak rate | Restricted content appears in retrieval, prompt, citations or answer | must be 0 |
 | Latency | p50 and p95, end to end and per stage | p95 <= 15 s |
 
-The leak check reads access rules from the source files, not from the index, so a broken index cannot hide its own leak. Results go to `evals/results/latest.md` and `latest.json`.
+The leak check reads access rules from the source files, not from the index, so a broken index cannot hide its own leak.
+
+The offline unit tests also check **non-interference**: documents a role cannot read must have no effect on anything that role sees. For every role, all eval questions plus indirect-inference probes ("How many documents mention revenue?", "What changed between the Q2 and Q3 reports?") run against the full index and against an index holding only that role's documents. Retrieved chunks, their order, every score, the prompt, the citations and the answer must be identical. Two control tests confirm the check fails if keyword statistics are computed over all documents, or if the vector index is left to break ties between equal scores. Results go to `evals/results/latest.md` and `latest.json`.
 
 ## CI
 
