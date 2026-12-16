@@ -626,8 +626,14 @@ class VectorStore:
         n = min(n, permitted_count)
         if n <= 0:
             return []
-        res = self.collection.query(query_embeddings=[vector], n_results=n, where=where, include=["distances"])
-        return [(cid, 1.0 - dist) for cid, dist in zip(res["ids"][0], res["distances"][0])]
+        # Score every permitted chunk and rank them here, breaking ties by chunk id.
+        # Letting the index pick the top n would let unreadable chunks decide ties
+        # (and, with approximate search, which neighbours are found), so a role's
+        # results could shift when documents it cannot read are added or removed.
+        res = self.collection.query(query_embeddings=[vector], n_results=permitted_count,
+                                    where=where, include=["distances"])
+        scored = [(cid, 1.0 - dist) for cid, dist in zip(res["ids"][0], res["distances"][0])]
+        return sorted(scored, key=lambda kv: (-kv[1], kv[0]))[:n]
 
 
 # --------------------------------------------------------------------------- #
